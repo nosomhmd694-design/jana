@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>لجنا 🌸</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&family=Lemonada:wght@700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <canvas id="bg-canvas"></canvas>
+  <div id="petals-container"></div>
+  <div id="confetti-container"></div>
+
+  <!-- ===== SCREEN 1: Intro ===== -->
+  <section class="screen active" id="s1">
+    <div class="center-col">
+      <p class="welcome-title">نورسين تقولك 🤍</p>
+      <div class="envelope" id="envelope" onclick="openEnvelope()">
+        <div class="env-top"></div>
+        <div class="env-body">
+          <span class="env-icon">💌</span>
+        </div>
+      </div>
+      <p class="tap-hint">اضغطي تفتحي 🌸</p>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 2: Photos ===== -->
+  <section class="screen" id="s2">
+    <div class="center-col">
+      <p class="section-label">لحظاتنا 📸</p>
+      <div class="photos-grid">
+
+        <div class="photo-card" onclick="if(this.classList.contains('loaded')) openLightbox('1.jpeg','صورة 1')">
+          <img src="1.jpeg" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('error')" alt="صورة 1"/>
+          <div class="photo-placeholder">📷<br/><span>صورة 1</span></div>
+          <div class="photo-overlay"><span>🔍</span></div>
+        </div>
+
+        <div class="photo-card" onclick="if(this.classList.contains('loaded')) openLightbox('2.jpeg','صورة 2')">
+          <img src="2.jpeg" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('error')" alt="صورة 2"/>
+          <div class="photo-placeholder">📷<br/><span>صورة 2</span></div>
+          <div class="photo-overlay"><span>🔍</span></div>
+        </div>
+
+        <div class="photo-card" onclick="if(this.classList.contains('loaded')) openLightbox('3.jpeg','صورة 3')">
+          <img src="3.jpeg" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('error')" alt="صورة 3"/>
+          <div class="photo-placeholder">📷<br/><span>صورة 3</span></div>
+          <div class="photo-overlay"><span>🔍</span></div>
+        </div>
+
+        <div class="photo-card" onclick="if(this.classList.contains('loaded')) openLightbox('4.jpeg','صورة 4')">
+          <img src="4.jpeg" onload="this.parentElement.classList.add('loaded')" onerror="this.parentElement.classList.add('error')" alt="صورة 4"/>
+          <div class="photo-placeholder">📷<br/><span>صورة 4</span></div>
+          <div class="photo-overlay"><span>🔍</span></div>
+        </div>
+
+      </div>
+      <button class="pill-btn" onclick="goTo('s3')">الرسالة ←</button>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-inner" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt=""/>
+      <p id="lightbox-caption"></p>
+      <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 3: Message ===== -->
+  <section class="screen" id="s3">
+    <div class="center-col">
+      <p class="section-label">كلمتين مني 🤍</p>
+      <div class="letter-box" id="letter-box">
+        <div class="typing-cursor" id="typing-area"></div>
+      </div>
+      <button class="pill-btn" id="s3-btn" style="opacity:0;pointer-events:none;" onclick="goTo('s4')">في حاجة كمان ←</button>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 4: Reasons ===== -->
+  <section class="screen" id="s4">
+    <div class="center-col">
+      <p class="section-label">ليه بحبك يا جنا؟ 💖</p>
+      <div class="reasons-list">
+        <div class="reason" style="--i:0"><span class="reason-icon">🫶</span><span>عشان معاكي مش حاسة إن لازم أشرح نفسي</span></div>
+        <div class="reason" style="--i:1"><span class="reason-icon">😂</span><span>عشان بتضحكيني على حاجات مش حد غيرك يفهمها</span></div>
+        <div class="reason" style="--i:2"><span class="reason-icon">💗</span><span>عشان قلبك كبير وإنتي مش واعياه أصلاً</span></div>
+        <div class="reason" style="--i:3"><span class="reason-icon">🫂</span><span>عشان لما بكون زهقانة وجودك بيكفي من غير كلام</span></div>
+        <div class="reason" style="--i:4"><span class="reason-icon">💫</span><span>عشان إنتي جنا... ومش في تاني زيك 🌸</span></div>
+      </div>
+      <button class="pill-btn" onclick="goTo('s5')">🎀 آخر حاجة</button>
+    </div>
+  </section>
+
+  <!-- ===== SCREEN 5: Final ===== -->
+  <section class="screen" id="s5">
+    <div class="center-col final-center">
+      <div class="gana-name">Gana 🌸</div>
+      <div class="heart-wrap">
+        <span class="big-heart">💖</span>
+        <div class="heart-rings"></div>
+      </div>
+      <p class="final-words">بحبك يا جنا، من نورسين 🤍</p>
+      <p class="final-sub">دايماً ✨</p>
+      <button class="restart-btn" onclick="restart()">من الأول 🔄</button>
+    </div>
+  </section>
+
+  <!-- Dots nav -->
+  <div class="dots-nav" id="dots-nav">
+    <span class="dot active" data-s="s1"></span>
+    <span class="dot" data-s="s2"></span>
+    <span class="dot" data-s="s3"></span>
+    <span class="dot" data-s="s4"></span>
+    <span class="dot" data-s="s5"></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
